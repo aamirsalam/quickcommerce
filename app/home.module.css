@@ -1,0 +1,32 @@
+.hero { display: grid; gap: var(--space-6); padding-block: var(--space-6) var(--space-7); }
+.heroText { display: grid; gap: var(--space-4); align-content: center; }
+.headline { font-size: var(--text-display); max-width: 14ch; }
+.lede { font-size: var(--text-md); color: var(--ink-soft); max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.heroStage { display: grid; gap: var(--space-2); text-decoration: none; border-radius: var(--radius-stage); }
+.heroCaption { font-size: var(--text-xs); color: var(--ink-soft); }
+
+.cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.cat { position: relative; display: block; text-decoration: none; border-radius: var(--radius-stage); }
+.cat :global(.stage) { aspect-ratio: 4 / 3; }
+.cat :global(.stage) img { object-fit: contain; padding: 8%; transition: transform var(--dur) var(--ease-out); }
+.catName { position: absolute; left: var(--space-4); bottom: var(--space-3); font-weight: 600; font-size: var(--text-md); }
+
+.section { display: grid; gap: var(--space-5); padding-top: var(--space-8); }
+
+.sellers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.seller { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.sellerLink { font-size: var(--text-lg); font-weight: 600; text-decoration: none; min-width: 0; overflow-wrap: break-word; }
+
+.sell { display: grid; gap: var(--space-4); justify-items: start; padding: var(--space-7) var(--space-5); background: var(--surface); border-radius: var(--radius-stage); }
+
+@media (hover: hover) and (pointer: fine) {
+  .cat:hover :global(.stage) img { transform: scale(1.04); }
+  .sellerLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-8); padding-block: var(--space-7) var(--space-8); }
+  .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sell { padding: var(--space-8); }
+}

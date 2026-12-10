@@ -222,3 +222,8 @@ export async function getOrders(opts: { sellerId?: string } = {}): Promise<Order
       .sort((a, b) => b.placedAt.localeCompare(a.placedAt)),
   );
 }
+
+/** id → business name, for showing who sells what. */
+export async function getSellerNames(): Promise<Record<string, string>> {
+  return Object.fromEntries(db().sellers.map((s) => [s.id, s.businessName]));
+}
