@@ -10,6 +10,8 @@ export const copy = {
     signIn: 'Sign in',
     sell: 'Sell on Kora',
     skip: 'Skip to content',
+    admin: 'Admin',
+    yourShop: 'Your shop',
   },
   footer: {
     demo: 'This is a demo store. All products, sellers and orders are made up.',

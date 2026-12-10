@@ -82,6 +82,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- product stage ---------- */
 .stage { position: relative; aspect-ratio: 1; border-radius: var(--radius-stage); background: var(--stage); overflow: hidden; }
 .stage img { width: 100%; height: 100%; object-fit: cover; }
+.stage-empty { display: grid; place-items: center; color: var(--ink-soft); font-size: var(--text-sm); border: 1px dashed var(--line-strong); }
 
 /* ---------- product grid ---------- */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
