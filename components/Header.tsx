@@ -23,8 +23,8 @@ export async function Header() {
           <input id="header-q" name="q" type="search" placeholder={copy.nav.searchPlaceholder} className={s.searchInput} enterKeyHint="search" />
         </form>
         <div className={s.actions}>
-          <Link href="/search" className={`${s.iconLink} ${s.searchIcon}`}><Icon name="search" label={copy.nav.search} /></Link>
-          <Link href="/signin" className={s.iconLink}><Icon name="user" label={copy.nav.signIn} /></Link>
+          <Link href="/search" className={`${s.iconLink} ${s.searchIcon}`} aria-label={copy.nav.search}><Icon name="search" /></Link>
+          <Link href="/signin" className={s.iconLink} aria-label={copy.nav.signIn}><Icon name="user" /></Link>
           <BagLink />
         </div>
       </div>
