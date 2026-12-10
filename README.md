@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kora (quickcommerce), phase 1
 
-## Getting Started
+A demo of a multi-seller marketplace for an Indian client. "Kora" is a placeholder brand.
+Everything runs on demo data in memory; nothing is saved, sent or charged.
 
-First, run the development server:
+- Design: `docs/superpowers/specs/2026-12-10-marketplace-design.md`
+- Phase 1 plan: `docs/superpowers/plans/2026-12-10-phase1-storefront.md`
+- Visual brief: `docs/design-brief.md`
 
-```bash
+## Run it
+
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Use the **Demo** bar at the bottom to switch between shopper, any seller and the admin (store owner). "Reset demo" puts the data back.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+npm test          # unit tests (Vitest)
+npm run lint
+npm run e2e       # builds, starts on port 3100 and runs the Playwright smoke tests
+```
 
-## Learn More
+## What is where
 
-To learn more about Next.js, take a look at the following resources:
+| Path | What it is |
+|---|---|
+| `lib/commerce/` | The only data layer. Every screen reads and writes through it. Phase 2 swaps its insides for Medusa. |
+| `lib/format.ts`, `lib/validate.ts` | Rupee and GST maths, pincode, mobile and GSTIN checks. |
+| `app/` | Store pages, sign in/up, `seller/` and `admin/` areas. |
+| `components/` | Shared UI. Plain CSS with tokens in `app/tokens.css`. |
+| `e2e/` | Playwright smoke tests (mobile Chrome). |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Not built yet (phase 2)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Real sign-in, Medusa, payments (Razorpay), delivery partner, WhatsApp notifications, photo uploads. Pincode check is a stand-in: pincodes starting with 6 deliver.
