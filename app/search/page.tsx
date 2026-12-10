@@ -14,8 +14,9 @@ export default async function SearchPage({ searchParams }: PageProps<'/search'>)
   const sellerId = first(sp.seller);
   const names = await getSellerNames();
   const seller = sellerId && names[sellerId] ? sellerId : '';
-  const products = q || seller ? await getProducts({ query: q || undefined, sellerId: seller || undefined }) : [];
-  const heading = seller ? `From ${names[seller]}` : q ? `Results for “${q}”` : 'Search';
+  // With no search yet, show everything so the page is never blank.
+  const products = await getProducts({ query: q || undefined, sellerId: seller || undefined });
+  const heading = seller ? `From ${names[seller]}` : q ? `Results for “${q}”` : 'All products';
 
   return (
     <div className="container page">
@@ -33,7 +34,7 @@ export default async function SearchPage({ searchParams }: PageProps<'/search'>)
       )}
       {products.length > 0 && (
         <>
-          <p className="muted" role="status">{products.length} {products.length === 1 ? 'product' : 'products'}</p>
+          {(q || seller) && <p className="muted" role="status">{products.length} {products.length === 1 ? 'product' : 'products'}</p>}
           <ProductGrid products={products} names={names} />
         </>
       )}

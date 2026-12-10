@@ -1,7 +1,7 @@
 import type { ProductInput } from '@/lib/commerce';
 import { GST_RATES, parseRupees, type GstRate } from '@/lib/format';
 
-export const PICTURES = ['mug', 'plate', 'bowl', 'towel', 'spoon', 'tumbler', 'throw', 'cushion', 'planter', 'basket', 'candle', 'mat', 'shirt', 'tshirt', 'saree', 'scarf', 'tote', 'comb', 'soap', 'dish', 'brush'];
+export const PICTURES = ['mug', 'plate', 'bowl', 'towel', 'spoon', 'tumbler', 'throw', 'cushion', 'planter', 'basket', 'candle', 'mat', 'shirt', 'tshirt', 'saree', 'scarf', 'tote', 'comb', 'soap', 'dish', 'brush', 'kulhad', 'tiffin', 'jug', 'vase', 'diya', 'bedsheet', 'rug', 'mundu', 'sandals', 'jutebag', 'bottle', 'loofah', 'kettle', 'napkins'];
 
 /** Reads the product form. Returns field errors for things the data layer can't judge (number parsing). */
 export function readProductForm(v: Record<string, string>): { input?: ProductInput; fieldErrors?: Record<string, string> } {
