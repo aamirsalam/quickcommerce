@@ -12,3 +12,15 @@ test('gstPortion extracts GST from an inclusive price', () => {
   expect(gstPortion(105000, 5)).toBe(5000);
   expect(gstPortion(50000, 0)).toBe(0);
 });
+
+test('parseRupees turns typed rupees into paise', async () => {
+  const { parseRupees } = await import('@/lib/format');
+  expect(parseRupees('1299')).toBe(129900);
+  expect(parseRupees('1,299.5')).toBe(129950);
+  expect(parseRupees('₹ 349')).toBe(34900);
+  expect(parseRupees('0.10')).toBe(10);
+  expect(parseRupees('')).toBeNull();
+  expect(parseRupees('abc')).toBeNull();
+  expect(parseRupees('12.345')).toBeNull();
+  expect(parseRupees('-5')).toBeNull();
+});

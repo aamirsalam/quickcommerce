@@ -95,6 +95,16 @@ describe('seller applications', () => {
     expect(await code(submitSellerApplication({ ...validApplication, name: '  ' }))).toBe('invalid');
   });
 
+  test('submitSellerApplication reports every bad field at once', async () => {
+    try {
+      await submitSellerApplication({ name: '', businessName: '', sellerCategoryId: 'x', gstin: 'x', phone: 'x' });
+      throw new Error('should have failed');
+    } catch (e) {
+      expect(e).toBeInstanceOf(CommerceError);
+      expect(Object.keys((e as CommerceError).fieldErrors ?? {}).sort()).toEqual(['businessName', 'gstin', 'name', 'phone', 'sellerCategoryId']);
+    }
+  });
+
   test('new application is pending', async () => {
     const s = await submitSellerApplication(validApplication);
     expect(s.status).toBe('pending');

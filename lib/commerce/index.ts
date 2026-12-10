@@ -144,11 +144,15 @@ export async function getSellers(status?: SellerStatus): Promise<Seller[]> {
 }
 
 export async function submitSellerApplication(input: SellerApplicationInput): Promise<Seller> {
-  const name = required(input.name, 'name', 'Your name');
-  const businessName = required(input.businessName, 'businessName', 'Business name');
-  if (!db().sellerCategories.some((c) => c.id === input.sellerCategoryId)) invalid('Choose what kind of seller you are.', 'sellerCategoryId');
-  if (!isValidGSTIN(input.gstin ?? '')) invalid('Enter a valid 15-character GSTIN.', 'gstin');
-  if (!isValidIndianMobile(input.phone ?? '')) invalid('Enter a 10-digit Indian mobile number.', 'phone');
+  const errors: Record<string, string> = {};
+  const name = input.name?.trim() ?? '';
+  const businessName = input.businessName?.trim() ?? '';
+  if (!name) errors.name = 'Your name is required.';
+  if (!businessName) errors.businessName = 'Business name is required.';
+  if (!db().sellerCategories.some((c) => c.id === input.sellerCategoryId)) errors.sellerCategoryId = 'Choose what kind of seller you are.';
+  if (!isValidGSTIN(input.gstin ?? '')) errors.gstin = 'Enter a valid 15-character GSTIN.';
+  if (!isValidIndianMobile(input.phone ?? '')) errors.phone = 'Enter a 10-digit Indian mobile number.';
+  if (Object.keys(errors).length) throw new CommerceError('invalid', 'Check the highlighted fields.', undefined, errors);
   const seller: Seller = {
     id: newId('s'),
     name,

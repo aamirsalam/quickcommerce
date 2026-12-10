@@ -54,7 +54,7 @@ export type ProductInput = Pick<Product, 'title' | 'description' | 'categoryId' 
 export type CommerceErrorCode = 'not_found' | 'forbidden' | 'invalid' | 'conflict';
 
 export class CommerceError extends Error {
-  constructor(public code: CommerceErrorCode, message: string, public field?: string) {
+  constructor(public code: CommerceErrorCode, message: string, public field?: string, public fieldErrors?: Record<string, string>) {
     super(message);
     this.name = 'CommerceError';
   }

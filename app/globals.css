@@ -108,3 +108,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .skip-link { position: absolute; left: var(--space-4); top: -100px; z-index: 30; padding: var(--space-2) var(--space-4); background: var(--surface); border-radius: var(--radius-input); }
 .skip-link:focus { top: var(--space-2); }
+
+/* ---------- overview links (seller, admin) ---------- */
+.overview { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.overview a { display: grid; gap: var(--space-1); padding: var(--space-5); background: var(--surface); border-radius: var(--radius-stage); text-decoration: none; transition: transform var(--dur-fast) var(--ease-out); }
+.overview a:active { transform: scale(0.98); }
+.overview strong { font-size: var(--text-2xl); line-height: 1; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); }

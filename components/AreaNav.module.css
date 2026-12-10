@@ -1,0 +1,5 @@
+.nav { margin-bottom: var(--space-6); overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.list { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+.link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink-soft); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.link[aria-current='page'] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .link:hover { color: var(--ink); } }

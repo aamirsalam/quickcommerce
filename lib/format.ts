@@ -13,3 +13,13 @@ export function formatINR(paise: number): string {
 export function gstPortion(paise: number, rate: GstRate): number {
   return Math.round((paise * rate) / (100 + rate));
 }
+
+/** "₹1,299.50" → 129950 paise. Null when it isn't a plain rupee amount with at most 2 decimals. */
+export function parseRupees(input: string): number | null {
+  const clean = input.replace(/[₹,\s]/g, '');
+  if (!/^\d+(\.\d{1,2})?$/.test(clean)) return null;
+  const [whole, frac = ''] = clean.split('.');
+  return Number(whole) * 100 + Number(frac.padEnd(2, '0'));
+}
+
+export const paiseToRupeesInput = (paise: number) => (paise % 100 === 0 ? String(paise / 100) : (paise / 100).toFixed(2));
