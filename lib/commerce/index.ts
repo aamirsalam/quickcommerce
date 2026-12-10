@@ -58,6 +58,11 @@ export async function getCategories(): Promise<Category[]> {
 
 // ---------- products ----------
 
+/** Shoppers see a product only if it isn't hidden and its seller is approved. */
+function inStore(p: Product): boolean {
+  return !p.hidden && db().sellers.some((s) => s.id === p.sellerId && s.status === 'approved');
+}
+
 export async function getProducts(opts: { categorySlug?: string; query?: string; sellerId?: string; includeHidden?: boolean } = {}): Promise<Product[]> {
   const { categorySlug, query, sellerId, includeHidden } = opts;
   const categoryId = categorySlug ? db().categories.find((c) => c.slug === categorySlug)?.id ?? '__none__' : undefined;
@@ -65,7 +70,7 @@ export async function getProducts(opts: { categorySlug?: string; query?: string;
   return clone(
     db().products.filter(
       (p) =>
-        (includeHidden || !p.hidden) &&
+        (includeHidden || inStore(p)) &&
         (!categoryId || p.categoryId === categoryId) &&
         (!sellerId || p.sellerId === sellerId) &&
         (!q || p.title.toLocaleLowerCase().includes(q) || p.description.toLocaleLowerCase().includes(q)),
@@ -75,7 +80,7 @@ export async function getProducts(opts: { categorySlug?: string; query?: string;
 
 export async function getProduct(slug: string, opts: { includeHidden?: boolean } = {}): Promise<Product | null> {
   const p = db().products.find((x) => x.slug === slug);
-  if (!p || (p.hidden && !opts.includeHidden)) return null;
+  if (!p || (!opts.includeHidden && !inStore(p))) return null;
   return clone(p);
 }
 
@@ -213,7 +218,7 @@ export async function renameSellerCategory(id: string, name: string): Promise<Se
 
 export async function removeSellerCategory(id: string): Promise<void> {
   const inUse = db().sellers.filter((s) => s.sellerCategoryId === id).length;
-  if (inUse > 0) throw new CommerceError('conflict', `${inUse} ${inUse === 1 ? 'seller uses' : 'sellers use'} this category.`);
+  if (inUse > 0) throw new CommerceError('conflict', `${inUse} ${inUse === 1 ? 'seller uses' : 'sellers use'} this seller type.`);
   db().sellerCategories = db().sellerCategories.filter((c) => c.id !== id);
 }
 

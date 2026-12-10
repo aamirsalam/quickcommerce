@@ -80,6 +80,15 @@ describe('products', () => {
     expect((await getProduct(hidden.slug, { includeHidden: true }))?.id).toBe(hidden.id);
   });
 
+  test('products from sellers who lose approval leave the store', async () => {
+    const sellerId = await approvedSellerId();
+    const mine = (await getProducts({ sellerId }))[0];
+    await rejectSeller(sellerId, 'Documents expired');
+    expect((await getProducts()).some((p) => p.sellerId === sellerId)).toBe(false);
+    expect(await getProduct(mine.slug)).toBeNull();
+    expect((await getProducts({ includeHidden: true })).some((p) => p.id === mine.id)).toBe(true);
+  });
+
   test('setProductHidden toggles visibility', async () => {
     const p = (await getProducts())[0];
     await setProductHidden(p.id, true);
