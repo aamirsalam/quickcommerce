@@ -1,0 +1,15 @@
+/* Design tokens. Final values are set in Task 3 (design direction). */
+:root {
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-text: #1d1c1a;
+  --color-muted: #6b6862;
+  --color-line: #e6e2dc;
+  --color-accent: #7a5c3e;
+  --color-focus: #2f5bd3;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius: 12px;
+  --font-sans: system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
