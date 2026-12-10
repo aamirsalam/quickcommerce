@@ -1,9 +1,7 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-};
+// Cache Components is off for phase 1: the demo data lives in memory, and prerendering would freeze it.
+// Revisit in phase 2 when data comes from Medusa over fetch.
+const nextConfig: NextConfig = {};
 
 export default nextConfig;

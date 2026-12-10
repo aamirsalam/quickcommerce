@@ -1,0 +1,43 @@
+.header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'logo . actions' 'nav nav nav';
+  align-items: center;
+  column-gap: var(--space-5);
+  padding-top: var(--space-2);
+}
+.wordmark { grid-area: logo; font-size: var(--text-lg); font-weight: 600; text-decoration: none; letter-spacing: -0.02em; padding-block: var(--space-2); }
+.nav { grid-area: nav; margin-inline: calc(-1 * var(--gutter)); overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.navList { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: var(--space-1) var(--gutter) var(--space-2); }
+.navLink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-pill); text-decoration: none; color: var(--ink-soft); white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); }
+.search { display: none; }
+.actions { grid-area: actions; display: flex; align-items: center; gap: var(--space-1); }
+.iconLink { display: inline-flex; align-items: center; justify-content: center; position: relative; min-width: 44px; min-height: 44px; border-radius: var(--radius-pill); color: var(--ink); text-decoration: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover { color: var(--ink); }
+}
+
+@media (min-width: 900px) {
+  .bar { grid-template-columns: auto 1fr minmax(0, 260px) auto; grid-template-areas: 'logo nav search actions'; padding-block: var(--space-2); }
+  .nav { margin: 0; overflow: visible; }
+  .navList { padding: 0; }
+  .search { display: block; grid-area: search; }
+  .searchInput { width: 100%; min-height: 40px; padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); }
+  .searchInput:focus-visible { border-color: var(--focus); outline-offset: 0; }
+  .searchIcon { display: none; }
+}
+.count {
+  position: absolute; top: 6px; right: 2px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-pill); background: var(--indigo); color: var(--on-indigo);
+  font-size: 11px; font-weight: 600; line-height: 1;
+}
