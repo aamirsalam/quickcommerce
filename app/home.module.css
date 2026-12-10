@@ -7,7 +7,8 @@
 .heroCaption { font-size: var(--text-xs); color: var(--ink-soft); }
 
 .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.cat { position: relative; display: block; text-decoration: none; border-radius: var(--radius-stage); }
+.cat { position: relative; display: block; text-decoration: none; border-radius: var(--radius-stage); transition: transform var(--dur-fast) var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.cat:active { transform: scale(0.98); }
 .cat :global(.stage) { aspect-ratio: 4 / 3; }
 .cat :global(.stage) img { object-fit: contain; padding: 8%; transition: transform var(--dur) var(--ease-out); }
 .catName { position: absolute; left: var(--space-4); bottom: var(--space-3); font-weight: 600; font-size: var(--text-md); }

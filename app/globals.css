@@ -102,7 +102,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; }
   .btn:active:not(:disabled) { transform: none; }
 }
 
@@ -115,3 +115,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .overview a:active { transform: scale(0.98); }
 .overview strong { font-size: var(--text-2xl); line-height: 1; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); }
+
+@media (prefers-reduced-motion: reduce) {
+  a:active, button:active, .overview a:active { transform: none !important; }
+  .stage img { transition: none !important; transform: none !important; }
+}
+
+/* web-interface-review fixes */
+html { scroll-padding-top: 88px; scroll-padding-bottom: 80px; }
+h1, h2, h3 { text-wrap: balance; }
+a, button, input, select, textarea, label { touch-action: manipulation; }
+.select { color: var(--ink); }
+.table td { font-variant-numeric: tabular-nums; }

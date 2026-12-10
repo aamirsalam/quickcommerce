@@ -1,5 +1,6 @@
 'use client';
 
+import { useFocusFirstError } from '@/components/useFocusFirstError';
 import { useActionState } from 'react';
 import { saveProduct } from '@/app/seller/actions';
 import type { Category, Product } from '@/lib/commerce';
@@ -10,15 +11,16 @@ import { Field } from './Field';
 
 export function ProductForm({ categories, product }: { categories: Category[]; product?: Product }) {
   const [state, action, pending] = useActionState(saveProduct, emptyForm);
+  const formRef = useFocusFirstError(state);
   const v = state.values ?? {};
   const e = state.fieldErrors ?? {};
   const val = (k: string, fallback: string) => v[k] ?? fallback;
   const currentPicture = product?.images[0]?.src.match(/\/img\/p\/(.+)\.svg$/)?.[1] ?? '';
 
   return (
-    <form action={action} className="form" noValidate>
+    <form ref={formRef} action={action} className="form" noValidate>
       {product && <input type="hidden" name="id" value={product.id} />}
-      {state.error && <p className="notice notice-danger" role="alert">{state.error}</p>}
+      {state.error && <p className="notice notice-danger" role="alert" tabIndex={-1}>{state.error}</p>}
       <Field id="title" label="Product name" error={e.title}>
         {(a) => <input {...a} name="title" className="input" defaultValue={val('title', product?.title ?? '')} maxLength={140} />}
       </Field>

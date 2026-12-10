@@ -10,7 +10,7 @@ export async function Header() {
   return (
     <header className={s.header}>
       <div className={`container ${s.bar}`}>
-        <Link href="/" className={s.wordmark}>{copy.storeName}</Link>
+        <Link href="/" className={s.wordmark} translate="no">{copy.storeName}</Link>
         <nav aria-label={copy.nav.label} className={s.nav}>
           <ul className={s.navList}>
             {categories.map((c) => (

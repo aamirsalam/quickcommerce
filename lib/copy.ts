@@ -1,11 +1,11 @@
 // Shared user-facing text. Kept in one place so other languages can be added later.
 export const copy = {
   storeName: 'Kora',
-  tagline: 'Everyday things from the people who make them.',
+  tagline: 'Everyday goods from small makers and shops.',
   nav: {
     label: 'Shop by category',
     search: 'Search',
-    searchPlaceholder: 'Search Kora',
+    searchPlaceholder: 'Search Kora…',
     bag: 'Bag',
     signIn: 'Sign in',
     sell: 'Sell on Kora',
@@ -41,7 +41,7 @@ export const copy = {
   },
   pincode: {
     label: 'Check delivery',
-    placeholder: 'Pincode',
+    placeholder: 'e.g. 682001',
     check: 'Check',
     invalid: 'Enter a 6-digit pincode.',
     available: (pin: string) => `Delivers to ${pin} in 3 to 5 days.`,

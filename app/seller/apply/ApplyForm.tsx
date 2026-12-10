@@ -1,5 +1,6 @@
 'use client';
 
+import { useFocusFirstError } from '@/components/useFocusFirstError';
 import { useActionState } from 'react';
 import { Field } from '@/components/Field';
 import type { SellerCategory } from '@/lib/commerce';
@@ -8,11 +9,12 @@ import { applyToSell } from '../actions';
 
 export function ApplyForm({ categories }: { categories: SellerCategory[] }) {
   const [state, action, pending] = useActionState(applyToSell, emptyForm);
+  const formRef = useFocusFirstError(state);
   const v = state.values ?? {};
   const e = state.fieldErrors ?? {};
   return (
-    <form action={action} className="form" noValidate>
-      {state.error && <p className="notice notice-danger" role="alert">{state.error}</p>}
+    <form ref={formRef} action={action} className="form" noValidate>
+      {state.error && <p className="notice notice-danger" role="alert" tabIndex={-1}>{state.error}</p>}
       <Field id="name" label="Your name" error={e.name}>
         {(a) => <input {...a} name="name" className="input" autoComplete="name" defaultValue={v.name} />}
       </Field>

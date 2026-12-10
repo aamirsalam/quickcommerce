@@ -20,7 +20,7 @@ export default async function CategoryPage({ params }: PageProps<'/c/[slug]'>) {
   return (
     <div className="container page">
       <h1 className="page-title">{c.name}</h1>
-      {products.length ? <ProductGrid products={products} names={names} /> : <p className="muted">Nothing here yet. New products are added every week.</p>}
+      {products.length ? <ProductGrid products={products} names={names} /> : <p className="muted">Nothing in this category yet.</p>}
     </div>
   );
 }

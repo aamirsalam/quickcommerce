@@ -19,8 +19,8 @@ export default async function Home() {
     <>
       <section className={`container ${s.hero}`}>
         <div className={s.heroText}>
-          <h1 className={s.headline}>Everyday goods from independent makers.</h1>
-          <p className={s.lede}>Pottery, linen, clothing and more, sold by the people who make them.</p>
+          <h1 className={s.headline}>Everyday goods from small makers and shops.</h1>
+          <p className={s.lede}>Pottery, linen and clothing from sellers we check before they can list.</p>
           <div className={s.actions}>
             <a href="#new" className="btn btn-primary">Shop new arrivals</a>
             <Link href="/seller/apply" className="btn btn-secondary">Sell on Kora</Link>
@@ -49,14 +49,14 @@ export default async function Home() {
       </section>
 
       <section id="new" className={`container ${s.section}`} aria-labelledby="new-title">
-        <h2 id="new-title" className="section-title">New this week</h2>
+        <h2 id="new-title" className="section-title">New arrivals</h2>
         <div className="grid">
           {latest.map((p) => <ProductCard key={p.id} product={p} sellerName={names[p.sellerId]} />)}
         </div>
       </section>
 
       <section className={`container ${s.section}`} aria-labelledby="sellers-title">
-        <h2 id="sellers-title" className="section-title">The sellers</h2>
+        <h2 id="sellers-title" className="section-title">Who you&apos;re buying from</h2>
         <ul className={s.sellers}>
           {makers.map((m) => (
             <li key={m.id} className={s.seller}>
